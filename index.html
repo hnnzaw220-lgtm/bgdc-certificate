@@ -1,0 +1,589 @@
+<!DOCTYPE html>
+<html lang="my">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#0A0A0F">
+<title>Basic Graphic Design Course — Rising Sun Foundation</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=DM+Sans:wght@300;400;500;700&family=Noto+Sans+Myanmar:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --gold: #C9A84C;
+    --gold-light: #E8C97A;
+    --gold-dim: rgba(201,168,76,0.12);
+    --gold-border: rgba(201,168,76,0.22);
+    --dark:  #0A0A0F;
+    --dark2: #111118;
+    --dark3: #1A1A24;
+    --dark4: #22222E;
+    --border: rgba(201,168,76,0.18);
+    --text:  #F0EDE6;
+    --muted: rgba(240,237,230,0.45);
+    --pass:  #4CAF7A;
+    --tag-ps-bg:   rgba(49,168,255,0.12);
+    --tag-ps-text: #7EC8FF;
+    --tag-ai-bg:   rgba(255,154,0,0.12);
+    --tag-ai-text: #FFB84D;
+    --tag-th-bg:   rgba(76,175,122,0.12);
+    --tag-th-text: #4CAF7A;
+    --tag-pr-bg:   rgba(178,119,255,0.12);
+    --tag-pr-text: #BF8FFF;
+    --tag-pj-bg:   rgba(224,92,92,0.12);
+    --tag-pj-text: #E07A7A;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'DM Sans', 'Noto Sans Myanmar', sans-serif;
+    background: var(--dark);
+    color: var(--text);
+    min-height: 100vh;
+  }
+
+  body::before {
+    content: '';
+    position: fixed; inset: 0; pointer-events: none; z-index: 0;
+    background:
+      radial-gradient(ellipse 60% 50% at 10% 0%,   rgba(201,168,76,0.07) 0%, transparent 60%),
+      radial-gradient(ellipse 40% 40% at 90% 100%, rgba(76,175,122,0.04) 0%, transparent 60%);
+  }
+
+  /* HEADER */
+  .header {
+    position: relative; z-index: 10;
+    background: var(--dark2);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .header-inner {
+    max-width: 860px; margin: 0 auto;
+    padding: 44px 32px 38px;
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 26px; align-items: center;
+  }
+
+  .logo-wrap {
+    width: 82px; height: 82px;
+    border-radius: 50%;
+    border: 1.5px solid var(--gold);
+    overflow: hidden;
+    display: flex; align-items: center; justify-content: center;
+    background: #1a1a2e;
+    flex-shrink: 0;
+  }
+
+  .logo-wrap img { width: 100%; height: 100%; object-fit: cover; }
+
+  .header-meta { display: flex; flex-direction: column; gap: 5px; }
+
+  .org-name {
+    font-size: 10px; letter-spacing: 3px;
+    color: var(--gold); text-transform: uppercase; font-weight: 500;
+  }
+
+  .course-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 33px; font-weight: 900;
+    color: var(--text); line-height: 1.1;
+  }
+
+  .course-title span { color: var(--gold); }
+
+  .course-sub {
+    font-size: 12.5px; color: var(--muted);
+    font-family: 'Noto Sans Myanmar', sans-serif;
+    font-weight: 300; margin-top: 3px;
+  }
+
+  /* VERIFIED */
+  .verified-bar {
+    position: relative; z-index: 10;
+    background: var(--dark3);
+    border-bottom: 1px solid var(--border);
+    padding: 10px 32px;
+  }
+
+  .verified-inner {
+    max-width: 860px; margin: 0 auto;
+    display: flex; align-items: center; gap: 10px;
+    font-size: 11.5px; color: var(--muted);
+    font-family: 'Noto Sans Myanmar', sans-serif; font-weight: 300;
+  }
+
+  .v-dot {
+    width: 7px; height: 7px; border-radius: 50%;
+    background: var(--pass); flex-shrink: 0;
+    animation: pulse 2s ease-in-out infinite;
+  }
+
+  @keyframes pulse { 0%,100%{opacity:1;} 50%{opacity:0.3;} }
+
+  /* STATS */
+  .stats-row {
+    position: relative; z-index: 10;
+    background: var(--dark2);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .stats-inner {
+    max-width: 860px; margin: 0 auto;
+    display: grid; grid-template-columns: repeat(4,1fr);
+    border-left: 1px solid var(--border);
+  }
+
+  .stat { padding: 18px 24px; border-right: 1px solid var(--border); }
+
+  .stat-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 25px; font-weight: 700; color: var(--gold);
+  }
+
+  .stat-label { font-size: 11px; color: var(--muted); margin-top: 2px; }
+
+  /* MAIN */
+  .main {
+    position: relative; z-index: 5;
+    max-width: 860px; margin: 0 auto;
+    padding: 44px 32px 72px;
+  }
+
+  .sec-head { display: flex; align-items: center; gap: 14px; margin-bottom: 20px; }
+  .sec-line { flex: 1; height: 1px; background: var(--border); }
+  .sec-label { font-size: 10px; letter-spacing: 3px; text-transform: uppercase; color: var(--gold); font-weight: 500; flex-shrink: 0; }
+
+  /* overview */
+  .overview-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 13px; margin-bottom: 46px; }
+
+  .ov-card {
+    background: var(--dark2); border: 1px solid var(--border);
+    border-radius: 8px; padding: 18px 20px;
+  }
+
+  .ov-card.wide { grid-column: 1 / -1; }
+
+  .ov-label { font-size: 10px; color: var(--gold); letter-spacing: 2px; text-transform: uppercase; margin-bottom: 8px; opacity: 0.7; }
+
+  .ov-value { font-size: 14px; color: var(--text); font-weight: 400; line-height: 1.6; }
+
+  .ov-card.wide .ov-value {
+    font-family: 'Noto Sans Myanmar', sans-serif;
+    font-weight: 300; font-size: 13px; line-height: 2;
+    color: rgba(240,237,230,0.78);
+  }
+
+  /* WEEKS */
+  .weeks { display: flex; flex-direction: column; gap: 13px; margin-bottom: 46px; }
+
+  .week-block {
+    background: var(--dark2); border: 1px solid var(--border);
+    border-radius: 10px; overflow: hidden; transition: border-color 0.2s;
+  }
+
+  .week-block:hover { border-color: rgba(201,168,76,0.38); }
+  .week-block.active { border-color: rgba(201,168,76,0.45); }
+
+  .week-header {
+    display: grid; grid-template-columns: 68px 1fr auto;
+    align-items: center; gap: 16px; padding: 17px 20px;
+    cursor: pointer; user-select: none;
+  }
+
+  .week-block.active .week-header { background: var(--gold-dim); }
+
+  .week-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 28px; font-weight: 900;
+    color: rgba(201,168,76,0.18);
+    text-align: center; line-height: 1; transition: color 0.2s;
+  }
+
+  .week-block.active .week-num { color: rgba(201,168,76,0.55); }
+
+  .week-title-en { font-size: 14.5px; font-weight: 500; color: var(--text); margin-bottom: 3px; }
+  .week-title-my { font-size: 12px; color: var(--muted); font-family: 'Noto Sans Myanmar', sans-serif; font-weight: 300; }
+
+  .week-badge {
+    font-size: 10px; padding: 4px 10px; border-radius: 20px;
+    background: var(--dark3); border: 1px solid var(--border);
+    color: var(--muted); white-space: nowrap;
+  }
+
+  .week-body {
+    max-height: 0; overflow: hidden;
+    transition: max-height 0.35s ease;
+    border-top: 0px solid var(--border);
+  }
+
+  .week-block.active .week-body {
+    max-height: 700px; border-top-width: 1px;
+    padding: 20px 20px;
+  }
+
+  .session-list { list-style: none; display: flex; flex-direction: column; gap: 14px; }
+
+  .session-item { display: grid; grid-template-columns: 28px 1fr; gap: 12px; align-items: start; }
+
+  .s-num {
+    width: 28px; height: 28px; border-radius: 50%;
+    background: var(--dark3); border: 1px solid var(--border);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 10px; font-weight: 500; color: var(--gold);
+    flex-shrink: 0; margin-top: 1px;
+  }
+
+  .s-en { font-size: 13.5px; font-weight: 500; color: var(--text); margin-bottom: 2px; }
+  .s-my { font-size: 11.5px; color: var(--muted); font-family: 'Noto Sans Myanmar', sans-serif; font-weight: 300; line-height: 1.7; }
+  .s-tags { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 6px; }
+
+  .tag { font-size: 10px; padding: 2px 8px; border-radius: 3px; font-weight: 500; }
+  .tag-ps { background: var(--tag-ps-bg); color: var(--tag-ps-text); }
+  .tag-ai { background: var(--tag-ai-bg); color: var(--tag-ai-text); }
+  .tag-th { background: var(--tag-th-bg); color: var(--tag-th-text); }
+  .tag-pr { background: var(--tag-pr-bg); color: var(--tag-pr-text); }
+  .tag-pj { background: var(--tag-pj-bg); color: var(--tag-pj-text); }
+
+  /* TOOLS */
+  .tools-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 13px; margin-bottom: 46px; }
+
+  .tool-card {
+    background: var(--dark2); border: 1px solid var(--border);
+    border-radius: 8px; padding: 15px 18px;
+    display: flex; gap: 13px; align-items: center;
+    transition: border-color 0.2s;
+  }
+
+  .tool-card:hover { border-color: rgba(201,168,76,0.38); }
+
+  .tool-icon { width: 42px; height: 42px; border-radius: 7px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; overflow: hidden; }
+  .tool-name { font-size: 14px; font-weight: 500; color: var(--text); }
+  .tool-desc { font-size: 11px; color: var(--muted); margin-top: 2px; }
+
+  /* SKILLS */
+  .skills-wrap { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 46px; }
+
+  .skill-pill {
+    background: var(--dark2); border: 1px solid var(--border);
+    padding: 6px 14px; border-radius: 4px;
+    font-size: 12px; color: rgba(240,237,230,0.7);
+    transition: border-color 0.2s, color 0.2s;
+  }
+
+  .skill-pill:hover { border-color: var(--gold-border); color: var(--gold-light); }
+
+  /* FOOTER */
+  .footer {
+    position: relative; z-index: 10;
+    background: var(--dark2); border-top: 1px solid var(--border);
+    padding: 26px 32px;
+  }
+
+  .footer-inner {
+    max-width: 860px; margin: 0 auto;
+    display: flex; justify-content: space-between; align-items: center;
+  }
+
+  .footer-org { font-family: 'Playfair Display', serif; font-size: 15px; color: var(--gold); font-weight: 700; }
+  .footer-note { font-size: 11px; color: var(--muted); margin-top: 4px; font-family: 'Noto Sans Myanmar', sans-serif; font-weight: 300; }
+  .footer-seal-text { font-size: 9px; letter-spacing: 2.5px; text-transform: uppercase; color: rgba(201,168,76,0.45); text-align: right; display: block; margin-bottom: 6px; }
+  .footer-line { width: 50px; height: 1px; background: rgba(201,168,76,0.25); margin-left: auto; }
+
+  @media (max-width: 600px) {
+    .header-inner { grid-template-columns: 1fr; gap: 16px; padding: 28px 18px 22px; }
+    .logo-wrap { width: 66px; height: 66px; }
+    .course-title { font-size: 24px; }
+    .stats-inner { grid-template-columns: repeat(2,1fr); }
+    .overview-grid, .tools-grid { grid-template-columns: 1fr; }
+    .ov-card.wide { grid-column: 1; }
+    .main { padding: 26px 18px 52px; }
+    .week-header { grid-template-columns: 50px 1fr auto; gap: 10px; padding: 13px 14px; }
+    .footer-inner { flex-direction: column; gap: 14px; text-align: center; }
+    .footer-line { margin: 0 auto; }
+    .verified-bar { padding: 10px 18px; }
+  }
+</style>
+</head>
+<body>
+
+<header class="header">
+  <div class="header-inner">
+    <div class="logo-wrap">
+      <img src="data:image/png;base64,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" alt="Rising Sun Foundation Logo">
+    </div>
+    <div class="header-meta">
+      <div class="org-name">Rising Sun Foundation</div>
+      <h1 class="course-title">Basic <span>Graphic Design</span><br>Course</h1>
+      <div class="course-sub">အခြေခံ ဂရပ်ဖစ်ဒီဇိုင်း သင်တန်း — သင်ရိုးညွှန်းတမ်း</div>
+    </div>
+  </div>
+</header>
+
+<div class="verified-bar">
+  <div class="verified-inner">
+    <div class="v-dot"></div>
+    ဤ Certificate သည် Rising Sun Foundation မှ ပေးအပ်ထားသော သင်တန်းဆင်းလက်မှတ် ဖြစ်ပါသည်။
+  </div>
+</div>
+
+<div class="stats-row">
+  <div class="stats-inner">
+    <div class="stat"><div class="stat-num">4 Weeks</div><div class="stat-label">Course Duration</div></div>
+    <div class="stat"><div class="stat-num">12</div><div class="stat-label">Lessons</div></div>
+    <div class="stat"><div class="stat-num">2</div><div class="stat-label">Software</div></div>
+    <div class="stat"><div class="stat-num">36+</div><div class="stat-label">Hours</div></div>
+  </div>
+</div>
+
+<main class="main">
+
+  <div class="sec-head"><div class="sec-line"></div><div class="sec-label">Course Overview</div><div class="sec-line"></div></div>
+
+  <div class="overview-grid">
+    <div class="ov-card wide">
+      <div class="ov-label">သင်တန်းအကြောင်း</div>
+      <div class="ov-value">ဤသင်တန်းသည် Graphic Design ကို အခြေခံမှစတင်လေ့လာလိုသူများအတွက် Adobe Photoshop နှင့် Adobe Illustrator ကို အသုံးပြုပြီး ဒီဇိုင်းနိယာမများ၊ Typography၊ Color Theory နှင့် လုပ်ငန်းခွင်အခြေခံများကို သင်ယူလေ့လာနိုင်ခဲ့သည့် သင်တန်းတစ်ခု ဖြစ်ပါသည်။</div>
+    </div>
+    <div class="ov-card">
+      <div class="ov-label">သင်ကြားခဲ့သည့်ပုံစံ</div>
+      <div class="ov-value">တစ်ပါတ်လျှင် သုံးရက်<br>တနင်္လာ · အင်္ဂါ · ဗုဒ္ဓဟူး</div>
+    </div>
+    <div class="ov-card">
+      <div class="ov-label">Software</div>
+      <div class="ov-value">Adobe Photoshop<br>Adobe Illustrator</div>
+    </div>
+  </div>
+
+  <div class="sec-head"><div class="sec-line"></div><div class="sec-label">Course Contents</div><div class="sec-line"></div></div>
+
+  <div class="weeks">
+
+    <div class="week-block active" onclick="toggleWeek(this)">
+      <div class="week-header">
+        <div class="week-num">01</div>
+        <div>
+          <div class="week-title-en">Design Fundamentals & Photoshop Basics</div>
+          <div class="week-title-my">ဒီဇိုင်းနိယာမများ နှင့် Photoshop အခြေခံ</div>
+        </div>
+        <div class="week-badge">Lesson 1–3</div>
+      </div>
+      <div class="week-body">
+        <ul class="session-list">
+          <li class="session-item">
+            <div class="s-num">1</div>
+            <div>
+              <div class="s-en">Introduction to Graphic Design</div>
+              <div class="s-my">Graphic Design မိတ်ဆက် — ဒီဇိုင်းဆိုသည်မှာ၊ ဒီဇိုင်နာတစ်ဦး၏ ရည်ရွယ်ချက်နှင့် လုပ်ငန်းခွင်</div>
+              <div class="s-tags"><span class="tag tag-th">Theory</span></div>
+            </div>
+          </li>
+          <li class="session-item">
+            <div class="s-num">2</div>
+            <div>
+              <div class="s-en">Design Principles: CRAP + White Space + Hierarchy</div>
+              <div class="s-my">ဒီဇိုင်းနိယာမ ၇ ချက် — Contrast, Repetition, Alignment, Proximity, White Space, Hierarchy</div>
+              <div class="s-tags"><span class="tag tag-th">Theory</span></div>
+            </div>
+          </li>
+          <li class="session-item">
+            <div class="s-num">3</div>
+            <div>
+              <div class="s-en">Photoshop Interface & Essential Tools</div>
+              <div class="s-my">Photoshop interface မိတ်ဆက်၊ Selection Tools၊ Layers Panel၊ Basic Adjustments</div>
+              <div class="s-tags"><span class="tag tag-ps">Photoshop</span></div>
+            </div>
+          </li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="week-block" onclick="toggleWeek(this)">
+      <div class="week-header">
+        <div class="week-num">02</div>
+        <div>
+          <div class="week-title-en">Color Theory & Advanced Photoshop</div>
+          <div class="week-title-my">Color Theory နှင့် Photoshop အဆင့်မြင့်</div>
+        </div>
+        <div class="week-badge">Lesson 4–6</div>
+      </div>
+      <div class="week-body">
+        <ul class="session-list">
+          <li class="session-item">
+            <div class="s-num">4</div>
+            <div>
+              <div class="s-en">Color Theory: RGB, CMYK & Color Palettes</div>
+              <div class="s-my">Color Wheel, RGB vs CMYK, Color Harmony, Mood Board ဖန်တီးနည်း</div>
+              <div class="s-tags"><span class="tag tag-th">Theory</span><span class="tag tag-ps">Photoshop</span></div>
+            </div>
+          </li>
+          <li class="session-item">
+            <div class="s-num">5</div>
+            <div>
+              <div class="s-en">Photoshop Tools & Masking Techniques</div>
+              <div class="s-my">Clipping Mask, Layer Mask, Brush Tools, Lasso Tools, Alignment, Layer Types နှင့် Logo Mockup ပြုလုပ်နည်း</div>
+              <div class="s-tags"><span class="tag tag-ps">Photoshop</span></div>
+            </div>
+          </li>
+          <li class="session-item">
+            <div class="s-num">6</div>
+            <div>
+              <div class="s-en">Compositing & Social Media Graphics</div>
+              <div class="s-my">Layer Mask, Blend Mode, Facebook / Instagram Post ဒီဇိုင်းနည်း</div>
+              <div class="s-tags"><span class="tag tag-ps">Photoshop</span><span class="tag tag-pj">Mini Project</span></div>
+            </div>
+          </li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="week-block" onclick="toggleWeek(this)">
+      <div class="week-header">
+        <div class="week-num">03</div>
+        <div>
+          <div class="week-title-en">Adobe Illustrator & Typography</div>
+          <div class="week-title-my">Adobe Illustrator နှင့် Typography</div>
+        </div>
+        <div class="week-badge">Lesson 7–9</div>
+      </div>
+      <div class="week-body">
+        <ul class="session-list">
+          <li class="session-item">
+            <div class="s-num">7</div>
+            <div>
+              <div class="s-en">Illustrator Basics: Vector vs Raster</div>
+              <div class="s-my">Vector Graphics ဆိုသည်မှာ၊ Pen Tool မိတ်ဆက်၊ Shape Tools၊ Pathfinder</div>
+              <div class="s-tags"><span class="tag tag-ai">Illustrator</span><span class="tag tag-th">Theory</span></div>
+            </div>
+          </li>
+          <li class="session-item">
+            <div class="s-num">8</div>
+            <div>
+              <div class="s-en">Typography Fundamentals</div>
+              <div class="s-my">Font Category များ၊ Kerning / Tracking / Leading၊ Type Hierarchy၊ Myanmar Font အသုံးပြုနည်း</div>
+              <div class="s-tags"><span class="tag tag-ai">Illustrator</span><span class="tag tag-th">Theory</span></div>
+            </div>
+          </li>
+          <li class="session-item">
+            <div class="s-num">9</div>
+            <div>
+              <div class="s-en">Logo Types & Brand Identity Theory</div>
+              <div class="s-my">Logo ဆိုသည်မှာ — Logo Type များ (Wordmark, Lettermark, Pictorial, Abstract, Mascot, Combination, Emblem) နှင့် Branding တွင် Logo ၏ အရေးပါမှု</div>
+              <div class="s-tags"><span class="tag tag-th">Theory</span><span class="tag tag-ai">Illustrator</span></div>
+            </div>
+          </li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="week-block" onclick="toggleWeek(this)">
+      <div class="week-header">
+        <div class="week-num">04</div>
+        <div>
+          <div class="week-title-en">Advanced Illustrator & Final Project</div>
+          <div class="week-title-my">Illustrator အဆင့်မြင့် နှင့် နောက်ဆုံးပရောဂျက်</div>
+        </div>
+        <div class="week-badge">Lesson 10–12</div>
+      </div>
+      <div class="week-body">
+        <ul class="session-list">
+          <li class="session-item">
+            <div class="s-num">10</div>
+            <div>
+              <div class="s-en">Export & File Formats</div>
+              <div class="s-my">PDF/X Export, PNG / JPG Web Export, Print & Digital အတွက် Resolution နှင့် File Format ရွေးချယ်နည်း</div>
+              <div class="s-tags"><span class="tag tag-ps">Photoshop</span><span class="tag tag-ai">Illustrator</span><span class="tag tag-pr">Print</span></div>
+            </div>
+          </li>
+          <li class="session-item">
+            <div class="s-num">11</div>
+            <div>
+              <div class="s-en">Export & File Formats</div>
+              <div class="s-my">PDF/X Export, PNG / JPG Web Export, Print & Digital အတွက် Resolution နှင့် File Format ရွေးချယ်နည်း</div>
+              <div class="s-tags"><span class="tag tag-ps">Photoshop</span><span class="tag tag-ai">Illustrator</span><span class="tag tag-pr">Print</span></div>
+            </div>
+          </li>
+          <li class="session-item">
+            <div class="s-num">12</div>
+            <div>
+              <div class="s-en">Final Project: Social Media Design</div>
+              <div class="s-my">Social Media Post ပုံ ဒီဇိုင်းဆွဲခြင်း — တင်ပြခြင်း၊ ပြန်လည်သုံးသပ်ခြင်း နှင့် Certificate ပေးအပ်ပွဲ</div>
+              <div class="s-tags"><span class="tag tag-pj">Final Project</span><span class="tag tag-ps">Photoshop</span></div>
+            </div>
+          </li>
+        </ul>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="sec-head"><div class="sec-line"></div><div class="sec-label">Tools Used</div><div class="sec-line"></div></div>
+
+  <div class="tools-grid">
+    <div class="tool-card">
+      <div class="tool-icon">
+        <svg width="42" height="42" viewBox="0 0 42 42" fill="none">
+          <rect width="42" height="42" rx="7" fill="#001E36"/>
+          <text x="8" y="30" font-family="Georgia,serif" font-size="20" font-weight="700" fill="#31A8FF">Ps</text>
+        </svg>
+      </div>
+      <div>
+        <div class="tool-name">Adobe Photoshop</div>
+        <div class="tool-desc">Masking · Mockup · Compositing · Social Media</div>
+      </div>
+    </div>
+    <div class="tool-card">
+      <div class="tool-icon">
+        <svg width="42" height="42" viewBox="0 0 42 42" fill="none">
+          <rect width="42" height="42" rx="7" fill="#1F0B01"/>
+          <text x="8" y="30" font-family="Georgia,serif" font-size="20" font-weight="700" fill="#FF9A00">Ai</text>
+        </svg>
+      </div>
+      <div>
+        <div class="tool-name">Adobe Illustrator</div>
+        <div class="tool-desc">Vector · Logo · Typography · Print Layout</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="sec-head"><div class="sec-line"></div><div class="sec-label">Skills Earned</div><div class="sec-line"></div></div>
+
+  <div class="skills-wrap">
+    <span class="skill-pill">Design Principles</span>
+    <span class="skill-pill">Color Theory</span>
+    <span class="skill-pill">Typography</span>
+    <span class="skill-pill">Masking & Compositing</span>
+    <span class="skill-pill">Vector Illustration</span>
+    <span class="skill-pill">Logo Types & Branding</span>
+    <span class="skill-pill">Print Design</span>
+    <span class="skill-pill">Brand Identity</span>
+    <span class="skill-pill">Social Media Design</span>
+    <span class="skill-pill">PDF / Print Export</span>
+  </div>
+
+</main>
+
+<footer class="footer">
+  <div class="footer-inner">
+    <div>
+      <div class="footer-org">Rising Sun Foundation</div>
+      <div class="footer-note">QR Code မှ တဆင့် ရောက်ရှိသော Certificate Verification Page</div>
+    </div>
+    <div>
+      <span class="footer-seal-text">Official Curriculum</span>
+      <div class="footer-line"></div>
+    </div>
+  </div>
+</footer>
+
+<script>
+  function toggleWeek(block) {
+    const isActive = block.classList.contains('active');
+    document.querySelectorAll('.week-block').forEach(b => b.classList.remove('active'));
+    if (!isActive) block.classList.add('active');
+  }
+</script>
+
+</body>
+</html>
